@@ -1,0 +1,11 @@
+com\yukong\dronegatewayservice\config\SentinelGatewayConfiguration.class
+com\yukong\dronegatewayservice\filter\RequestLoggingFilter.class
+com\yukong\dronegatewayservice\config\SecurityConfig.class
+com\yukong\dronegatewayservice\filter\AuthHeaderFilter.class
+com\yukong\dronegatewayservice\controller\FallbackController.class
+com\yukong\dronegatewayservice\filter\JwtVerificationFilter.class
+com\yukong\dronegatewayservice\config\GatewayConfig.class
+com\yukong\dronegatewayservice\handler\GatewayGlobalExceptionHandler.class
+com\yukong\dronegatewayservice\DroneGatewayServiceApplication.class
+com\yukong\dronegatewayservice\config\SentinelGatewayConfiguration$1.class
+com\yukong\dronegatewayservice\filter\JwtAuthenticationFilter.class

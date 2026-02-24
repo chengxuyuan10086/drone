@@ -1,0 +1,19 @@
+### 测试用户服务路由
+GET http://localhost:9999/users/profile/1
+Accept: application/json
+
+### 测试商品服务路由
+GET http://localhost:9999/products/1
+Accept: application/json
+
+### 测试订单服务路由
+GET http://localhost:9999/orders/1?page=1&size=10
+Accept: application/json
+
+### 测试购物车服务路由
+GET http://localhost:9999/carts/1
+Accept: application/json
+
+### 测试库存服务路由
+GET http://localhost:9999/inventory/1
+Accept: application/json

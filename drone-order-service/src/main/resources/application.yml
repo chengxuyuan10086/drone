@@ -1,0 +1,53 @@
+server:
+  port: 8705
+
+spring:
+  application:
+    name: drone-order-service
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/drone_order?serverTimezone=GMT
+    username: root
+    password: 123456
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        group: DEFAULT_GROUP
+        service: ${spring.application.name}
+      config:
+        server-addr: 127.0.0.1:8848
+        group: DEFAULT_GROUP
+    sentinel:
+      transport:
+        dashboard: localhost:8080
+        port: 8721
+      eager: true
+      datasource.ds.nacos:
+        server-addr: 127.0.0.1:8848
+        dataId: ${spring.application.name}-sentinel
+        groupId: DEFAULT_GROUP
+        rule-type: flow
+
+  config:
+    import: nacos:drone-order-service-dev.yml
+
+mybatis-plus:
+  type-aliases-package: com.yukong.droneorderservice.pojo.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:mapper/*.xml
+
+# Feign客户端配置
+feign:
+  circuitbreaker:
+    enabled: true  # 启用断路器
+
+# Zipkin 链路追踪配置
+spring.zipkin.base-url: http://localhost:9411
+spring.sleuth.sampler.probability: 1.0
+
+logging:
+  level:
+    com.alibaba.nacos: INFO

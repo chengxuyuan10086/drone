@@ -1,0 +1,199 @@
+### 添加广告
+POST http://localhost:8905/marketing/advertisements
+Content-Type: application/json
+
+{
+  "name": "首页顶部广告",
+  "position": "home_top",
+  "contentType": 1,
+  "contentUrl": "/images/ad1.jpg",
+  "linkTarget": "https://www.example.com",
+  "isActive": 1,
+  "startTime": "2025-12-17T00:00:00",
+  "endTime": "2026-12-31T23:59:59",
+  "sort": 1
+}
+
+### 更新广告
+PUT http://localhost:8905/marketing/advertisements
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "首页顶部广告-更新",
+  "position": "home_top",
+  "contentType": 1,
+  "contentUrl": "/images/ad1_updated.jpg",
+  "linkTarget": "https://www.example.com",
+  "isActive": 1,
+  "startTime": "2025-12-17T00:00:00",
+  "endTime": "2026-12-31T23:59:59",
+  "sort": 1
+}
+
+### 删除广告
+DELETE http://localhost:8905/marketing/advertisements/1
+
+### 获取启用的广告列表
+GET http://localhost:8905/marketing/advertisements/active?position=home_top
+Accept: application/json
+
+### 添加轮播图
+POST http://localhost:8905/marketing/banners
+Content-Type: application/json
+
+{
+  "title": "新年特惠",
+  "imageUrl": "/images/banner1.jpg",
+  "linkType": 3,
+  "linkValue": "https://www.example.com/sale",
+  "sort": 1,
+  "isActive": 1,
+  "startTime": "2025-12-17T00:00:00",
+  "endTime": "2026-01-31T23:59:59"
+}
+
+### 更新轮播图
+PUT http://localhost:8905/marketing/banners
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "新年特惠-更新",
+  "imageUrl": "/images/banner1_updated.jpg",
+  "linkType": 3,
+  "linkValue": "https://www.example.com/sale",
+  "sort": 1,
+  "isActive": 1,
+  "startTime": "2025-12-17T00:00:00",
+  "endTime": "2026-01-31T23:59:59"
+}
+
+### 删除轮播图
+DELETE http://localhost:8905/marketing/banners/1
+
+### 获取启用的轮播图列表
+GET http://localhost:8905/marketing/banners/active
+Accept: application/json
+
+### 添加优惠券
+POST http://localhost:8905/marketing/coupons
+Content-Type: application/json
+
+{
+  "name": "满100减10元优惠券",
+  "type": 1,
+  "amount": 10.00,
+  "minAmount": 100.00,
+  "startTime": "2025-12-17T00:00:00",
+  "endTime": "2026-12-31T23:59:59",
+  "totalCount": 1000,
+  "status": 2
+}
+
+### 更新优惠券
+PUT http://localhost:8905/marketing/coupons
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "满100减10元优惠券-更新",
+  "type": 1,
+  "amount": 10.00,
+  "minAmount": 100.00,
+  "startTime": "2025-12-17T00:00:00",
+  "endTime": "2026-12-31T23:59:59",
+  "totalCount": 1000,
+  "status": 2
+}
+
+### 删除优惠券
+DELETE http://localhost:8905/marketing/coupons/1
+
+### 获取有效的优惠券列表
+GET http://localhost:8905/marketing/coupons/available
+Accept: application/json
+
+### 用户领取优惠券
+POST http://localhost:8905/marketing/coupons/1/claim?userId=1
+Accept: application/json
+
+### 获取用户可用的优惠券列表
+GET http://localhost:8905/marketing/coupons/user/1?amount=150.00
+Accept: application/json
+
+### 添加视频
+POST http://localhost:8905/marketing/videos
+Content-Type: application/json
+
+{
+  "title": "新品介绍视频",
+  "coverUrl": "/images/video_cover1.jpg",
+  "videoUrl": "/videos/product1.mp4",
+  "duration": 120,
+  "description": "全新无人机产品介绍",
+  "linkType": 1,
+  "linkValue": "1",
+  "isRecommend": 1,
+  "sort": 1
+}
+
+### 更新视频
+PUT http://localhost:8905/marketing/videos
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "新品介绍视频-更新",
+  "coverUrl": "/images/video_cover1.jpg",
+  "videoUrl": "/videos/product1.mp4",
+  "duration": 120,
+  "description": "全新无人机产品介绍",
+  "linkType": 1,
+  "linkValue": "1",
+  "isRecommend": 1,
+  "sort": 1
+}
+
+### 删除视频
+DELETE http://localhost:8905/marketing/videos/1
+
+### 获取推荐视频列表
+GET http://localhost:8905/marketing/videos/recommended?page=1&size=10
+Accept: application/json
+
+### 添加页面区块
+POST http://localhost:8905/marketing/page-blocks
+Content-Type: application/json
+
+{
+  "pageName": "home",
+  "blockKey": "recommend_products",
+  "title": "推荐商品",
+  "contentType": 1,
+  "contentValue": "[1,2,3,4]",
+  "isVisible": 1,
+  "sort": 1
+}
+
+### 更新页面区块
+PUT http://localhost:8905/marketing/page-blocks
+Content-Type: application/json
+
+{
+  "id": 1,
+  "pageName": "home",
+  "blockKey": "recommend_products",
+  "title": "推荐商品-更新",
+  "contentType": 1,
+  "contentValue": "[1,2,3,4,5,6]",
+  "isVisible": 1,
+  "sort": 1
+}
+
+### 删除页面区块
+DELETE http://localhost:8905/marketing/page-blocks/1
+
+### 根据页面名称和区块标识获取页面区块
+GET http://localhost:8905/marketing/page-blocks?pageName=home&blockKey=recommend_products
+Accept: application/json

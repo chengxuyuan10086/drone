@@ -1,0 +1,15 @@
+com\yukong\dronemedialibraryservice\entity\MediaLibrary.class
+com\yukong\dronemedialibraryservice\util\MigrationUtil.class
+com\yukong\dronemedialibraryservice\util\PathCheckUtil.class
+com\yukong\dronemedialibraryservice\controller\MediaResourceController.class
+com\yukong\dronemedialibraryservice\service\MediaLibraryService.class
+com\yukong\dronemedialibraryservice\util\FileImportUtil.class
+com\yukong\dronemedialibraryservice\config\WebConfig.class
+com\yukong\dronemedialibraryservice\config\StartupConfig.class
+com\yukong\dronemedialibraryservice\controller\PathCheckController.class
+com\yukong\dronemedialibraryservice\controller\FileImportController.class
+com\yukong\dronemedialibraryservice\controller\MediaLibraryController.class
+com\yukong\dronemedialibraryservice\service\impl\MediaLibraryServiceImpl.class
+com\yukong\dronemedialibraryservice\DroneMediaLibraryServiceApplication.class
+com\yukong\dronemedialibraryservice\config\SecurityConfig.class
+com\yukong\dronemedialibraryservice\mapper\MediaLibraryMapper.class

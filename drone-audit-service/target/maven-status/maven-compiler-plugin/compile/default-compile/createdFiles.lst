@@ -1,0 +1,8 @@
+com\yukong\droneauditservice\mapper\DroneAuditMapper.class
+com\yukong\droneauditservice\config\SecurityConfig.class
+com\yukong\droneauditservice\service\AuditService.class
+com\yukong\droneauditservice\pojo\entity\DroneAudit.class
+com\yukong\droneauditservice\service\impl\AuditServiceImpl.class
+com\yukong\droneauditservice\controller\AuditController.class
+com\yukong\droneauditservice\config\MybatisPlusConfig.class
+com\yukong\droneauditservice\DroneAuditServiceApplication.class

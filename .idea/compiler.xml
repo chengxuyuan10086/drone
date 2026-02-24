@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="drone-user-service" />
+        <module name="drone-favorite-service" />
+        <module name="drone-audit-service" />
+        <module name="drone-product-service" />
+        <module name="drone-cart-service" />
+        <module name="drone-common" />
+        <module name="drone-marketing-service" />
+        <module name="drone-review-service" />
+        <module name="drone-inventory-service" />
+        <module name="drone-order-service" />
+        <module name="drone-gateway-service" />
+        <module name="drone-payment-service" />
+        <module name="drone-media-library-service" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="drone-config-service" target="17" />
+      <module name="drone-discovery-service" target="17" />
+      <module name="drone-frontend" target="17" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="drone" options="" />
+      <module name="drone-audit-service" options="-parameters" />
+      <module name="drone-cart-service" options="-parameters" />
+      <module name="drone-common" options="-parameters" />
+      <module name="drone-config-service" options="-parameters" />
+      <module name="drone-discovery-service" options="-parameters" />
+      <module name="drone-favorite-service" options="-parameters" />
+      <module name="drone-frontend" options="-parameters" />
+      <module name="drone-gateway-service" options="-parameters" />
+      <module name="drone-inventory-service" options="-parameters" />
+      <module name="drone-marketing-service" options="-parameters" />
+      <module name="drone-media-library-service" options="-parameters" />
+      <module name="drone-order-service" options="-parameters" />
+      <module name="drone-payment-service" options="-parameters" />
+      <module name="drone-product-service" options="-parameters" />
+      <module name="drone-review-service" options="-parameters" />
+      <module name="drone-user-service" options="-parameters" />
+    </option>
+  </component>
+</project>

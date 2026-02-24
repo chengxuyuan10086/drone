@@ -1,0 +1,11 @@
+com\yukong\droneinventoryservice\feign\ProductServiceFeignClient.class
+com\yukong\droneinventoryservice\mapper\DroneStockLogMapper.class
+com\yukong\droneinventoryservice\pojo\entity\DroneSkuStock.class
+com\yukong\droneinventoryservice\service\InventoryService.class
+com\yukong\droneinventoryservice\mapper\DroneSkuStockMapper.class
+com\yukong\droneinventoryservice\config\MybatisPlusConfig.class
+com\yukong\droneinventoryservice\controller\InventoryController.class
+com\yukong\droneinventoryservice\service\impl\InventoryServiceImpl.class
+com\yukong\droneinventoryservice\config\SecurityConfig.class
+com\yukong\droneinventoryservice\DroneInventoryServiceApplication.class
+com\yukong\droneinventoryservice\pojo\entity\DroneStockLog.class

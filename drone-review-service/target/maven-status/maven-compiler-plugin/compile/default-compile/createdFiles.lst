@@ -1,0 +1,10 @@
+com\yukong\dronereviewservice\DroneReviewServiceApplication.class
+com\yukong\dronereviewservice\mapper\DroneCommentMapper.class
+com\yukong\dronereviewservice\config\SecurityConfig.class
+com\yukong\dronereviewservice\controller\ReviewController.class
+com\yukong\dronereviewservice\feign\UserServiceFeignClient.class
+com\yukong\dronereviewservice\pojo\entity\DroneComment.class
+com\yukong\dronereviewservice\service\ReviewService.class
+com\yukong\dronereviewservice\service\impl\ReviewServiceImpl.class
+com\yukong\dronereviewservice\config\MybatisPlusConfig.class
+com\yukong\dronereviewservice\feign\OrderServiceFeignClient.class

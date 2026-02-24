@@ -1,0 +1,11 @@
+E:\drone\drone\drone-inventory-service\src\main\java\com\yukong\droneinventoryservice\controller\InventoryController.java
+E:\drone\drone\drone-inventory-service\src\main\java\com\yukong\droneinventoryservice\mapper\DroneSkuStockMapper.java
+E:\drone\drone\drone-inventory-service\src\main\java\com\yukong\droneinventoryservice\config\MybatisPlusConfig.java
+E:\drone\drone\drone-inventory-service\src\main\java\com\yukong\droneinventoryservice\config\SecurityConfig.java
+E:\drone\drone\drone-inventory-service\src\main\java\com\yukong\droneinventoryservice\service\InventoryService.java
+E:\drone\drone\drone-inventory-service\src\main\java\com\yukong\droneinventoryservice\DroneInventoryServiceApplication.java
+E:\drone\drone\drone-inventory-service\src\main\java\com\yukong\droneinventoryservice\mapper\DroneStockLogMapper.java
+E:\drone\drone\drone-inventory-service\src\main\java\com\yukong\droneinventoryservice\pojo\entity\DroneStockLog.java
+E:\drone\drone\drone-inventory-service\src\main\java\com\yukong\droneinventoryservice\service\impl\InventoryServiceImpl.java
+E:\drone\drone\drone-inventory-service\src\main\java\com\yukong\droneinventoryservice\pojo\entity\DroneSkuStock.java
+E:\drone\drone\drone-inventory-service\src\main\java\com\yukong\droneinventoryservice\feign\ProductServiceFeignClient.java

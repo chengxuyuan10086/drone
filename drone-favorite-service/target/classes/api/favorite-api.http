@@ -1,0 +1,19 @@
+### 添加收藏
+POST http://localhost:8906/favorites?userId=1&spuId=1
+Accept: application/json
+
+### 删除收藏
+DELETE http://localhost:8906/favorites?userId=1&spuId=1
+Accept: application/json
+
+### 判断是否已收藏
+GET http://localhost:8906/favorites/check?userId=1&spuId=1
+Accept: application/json
+
+### 获取用户收藏列表
+GET http://localhost:8906/favorites/1?page=1&size=10
+Accept: application/json
+
+### 批量删除收藏
+DELETE http://localhost:8906/favorites/batch?userId=1&spuIds=1,2,3
+Accept: application/json

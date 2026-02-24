@@ -1,0 +1,60 @@
+### 上传单个文件
+POST http://localhost:8085/api/media/upload
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="test-image.jpg"
+Content-Type: image/jpeg
+
+< ./Book/downloaded-image (3).png
+--WebAppBoundary
+Content-Disposition: form-data; name="category"
+
+test-category
+--WebAppBoundary
+Content-Disposition: form-data; name="uploaderId"
+
+1
+--WebAppBoundary--
+
+### 批量上传文件
+POST http://localhost:8085/api/media/upload/batch
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="files"; filename="test-image1.jpg"
+Content-Type: image/jpeg
+
+< ./test/test-image1.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="files"; filename="test-image2.jpg"
+Content-Type: image/jpeg
+
+< ./test/test-image2.jpg
+--WebAppBoundary
+Content-Disposition: form-data; name="category"
+
+test-category
+--WebAppBoundary
+Content-Disposition: form-data; name="uploaderId"
+
+1
+--WebAppBoundary--
+
+### 获取所有素材
+GET http://localhost:8085/api/media/
+
+### 根据ID获取素材
+GET http://localhost:8085/api/media/1
+
+### 根据分类获取素材
+GET http://localhost:8085/api/media/category/test-category
+
+### 根据文件类型获取素材 (1:图片, 2:视频, 3:文档)
+GET http://localhost:8085/api/media/type/1
+
+### 搜索素材
+GET http://localhost:8085/api/media/search?fileName=test
+
+### 删除素材
+DELETE http://localhost:8085/api/media/1

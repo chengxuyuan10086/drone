@@ -1,0 +1,36 @@
+### 添加商品评价
+POST http://localhost:8904/reviews
+Content-Type: application/json
+
+{
+  "orderId": 3,
+  "orderNo": "ORD202312010003",
+  "userId": 1,
+  "productId": 1,
+  "productType": 1,
+  "productName": "大疆(DJI) 御 Mavic 3 双摄航拍无人机",
+  "rating": 5,
+  "content": "非常好用的无人机，画质清晰，操控流畅，非常满意！",
+  "pictures": "/images/review1.jpg,/images/review2.jpg",
+  "isAnonymous": 0
+}
+
+### 根据商品ID获取评价列表
+GET http://localhost:8904/reviews/product/1?page=1&size=10
+Accept: application/json
+
+### 根据订单ID获取评价
+GET http://localhost:8904/reviews/order/1
+Accept: application/json
+
+### 更新评价状态
+PUT http://localhost:8904/reviews/1/status?status=1
+Accept: application/json
+
+### 商家回复评价
+POST http://localhost:8904/reviews/1/reply?replyContent=感谢您的好评，我们会继续努力提供更好的产品和服务！
+Accept: application/json
+
+### 根据用户ID获取评价列表
+GET http://localhost:8904/reviews/user/1?page=1&size=10
+Accept: application/json

@@ -1,0 +1,240 @@
+version: '3.8'
+
+services:
+  # 数据库服务
+  mysql:
+    image: mysql:8.0.33
+    container_name: drone-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: drone_user
+      MYSQL_USER: drone
+      MYSQL_PASSWORD: drone123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d
+    networks:
+      - drone-network
+    restart: always
+
+  # Nacos服务注册发现和配置中心
+  nacos:
+    image: nacos/nacos-server:v2.2.3
+    container_name: drone-nacos
+    environment:
+      - PREFER_HOST_MODE=hostname
+      - MODE=standalone
+      - SPRING_DATASOURCE_PLATFORM=mysql
+      - MYSQL_SERVICE_HOST=mysql
+      - MYSQL_SERVICE_PORT=3306
+      - MYSQL_SERVICE_DB_NAME=nacos
+      - MYSQL_SERVICE_USER=root
+      - MYSQL_SERVICE_PASSWORD=123456
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+    depends_on:
+      - mysql
+    networks:
+      - drone-network
+    restart: always
+
+  # Sentinel服务熔断限流
+  sentinel:
+    image: bladex/sentinel-dashboard:1.8.6
+    container_name: drone-sentinel
+    ports:
+      - "8080:8080"
+    networks:
+      - drone-network
+    restart: always
+
+  # Zipkin链路追踪
+  zipkin:
+    image: openzipkin/zipkin:2.24.3
+    container_name: drone-zipkin
+    ports:
+      - "9411:9411"
+    networks:
+      - drone-network
+    restart: always
+
+  # Redis缓存
+  redis:
+    image: redis:7.0.11
+    container_name: drone-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - drone-network
+    restart: always
+
+  # 网关服务
+  gateway-service:
+    build:
+      context: ./drone-gateway-service
+      dockerfile: Dockerfile
+    container_name: drone-gateway-service
+    ports:
+      - "9999:9999"
+    environment:
+      - SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR=nacos:8848
+      - SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR=nacos:8848
+      - SPRING_ZIPKIN_BASE_URL=http://zipkin:9411
+    depends_on:
+      - nacos
+      - zipkin
+    networks:
+      - drone-network
+    restart: always
+
+  # 用户服务
+  user-service:
+    build:
+      context: ./drone-user-service
+      dockerfile: Dockerfile
+    container_name: drone-user-service
+    ports:
+      - "8701:8701"
+    environment:
+      - SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR=nacos:8848
+      - SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR=nacos:8848
+      - SPRING_ZIPKIN_BASE_URL=http://zipkin:9411
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/drone_user?serverTimezone=GMT
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=123456
+    depends_on:
+      - nacos
+      - mysql
+      - zipkin
+    networks:
+      - drone-network
+    restart: always
+
+  # 商品服务
+  product-service:
+    build:
+      context: ./drone-product-service
+      dockerfile: Dockerfile
+    container_name: drone-product-service
+    ports:
+      - "8702:8702"
+    environment:
+      - SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR=nacos:8848
+      - SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR=nacos:8848
+      - SPRING_ZIPKIN_BASE_URL=http://zipkin:9411
+    depends_on:
+      - nacos
+      - zipkin
+    networks:
+      - drone-network
+    restart: always
+
+  # 订单服务
+  order-service:
+    build:
+      context: ./drone-order-service
+      dockerfile: Dockerfile
+    container_name: drone-order-service
+    ports:
+      - "8703:8703"
+    environment:
+      - SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR=nacos:8848
+      - SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR=nacos:8848
+      - SPRING_ZIPKIN_BASE_URL=http://zipkin:9411
+    depends_on:
+      - nacos
+      - zipkin
+    networks:
+      - drone-network
+    restart: always
+
+  # 支付服务
+  payment-service:
+    build:
+      context: ./drone-payment-service
+      dockerfile: Dockerfile
+    container_name: drone-payment-service
+    ports:
+      - "8704:8704"
+    environment:
+      - SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR=nacos:8848
+      - SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR=nacos:8848
+      - SPRING_ZIPKIN_BASE_URL=http://zipkin:9411
+    depends_on:
+      - nacos
+      - zipkin
+    networks:
+      - drone-network
+    restart: always
+
+  # 购物车服务
+  cart-service:
+    build:
+      context: ./drone-cart-service
+      dockerfile: Dockerfile
+    container_name: drone-cart-service
+    ports:
+      - "8705:8705"
+    environment:
+      - SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR=nacos:8848
+      - SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR=nacos:8848
+      - SPRING_ZIPKIN_BASE_URL=http://zipkin:9411
+    depends_on:
+      - nacos
+      - zipkin
+    networks:
+      - drone-network
+    restart: always
+
+  # 前端服务
+  frontend:
+    build:
+      context: ./drone-frontend
+      dockerfile: Dockerfile
+    container_name: drone-frontend
+    ports:
+      - "80:80"
+    networks:
+      - drone-network
+    restart: always
+
+  # Prometheus监控
+  prometheus:
+    image: prom/prometheus:v2.47.0
+    container_name: drone-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - drone-network
+    restart: always
+
+  # Grafana可视化
+  grafana:
+    image: grafana/grafana:10.1.5
+    container_name: drone-grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin123
+    networks:
+      - drone-network
+    restart: always
+
+volumes:
+  mysql-data:
+  redis-data:
+  grafana-data:
+
+networks:
+  drone-network:
+    driver: bridge

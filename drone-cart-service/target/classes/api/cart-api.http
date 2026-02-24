@@ -1,0 +1,43 @@
+### 添加商品到购物车
+POST http://localhost:8900/carts
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "skuId": 1,
+  "quantity": 2
+}
+
+### 获取用户购物车列表
+GET http://localhost:8900/carts/1
+Accept: application/json
+
+### 更新购物车商品数量
+PUT http://localhost:8900/carts/1
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "quantity": 3
+}
+
+### 选中/取消选中购物车项
+PUT http://localhost:8900/carts/1/select
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "selected": 0
+}
+
+### 从购物车删除商品
+DELETE http://localhost:8900/carts/1?userId=1
+Accept: application/json
+
+### 批量删除购物车项
+DELETE http://localhost:8900/carts/batch?userId=1&cartIds=1,2,3
+Accept: application/json
+
+### 清空用户购物车
+DELETE http://localhost:8900/carts/clear/1
+Accept: application/json

@@ -1,0 +1,36 @@
+server:
+  port: 8704
+
+spring:
+  application:
+    name: drone-payment-service
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/drone_order?serverTimezone=GMT&characterEncoding=utf8&useUnicode=true&useSSL=false
+    username: root
+    password: 123456
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+      config:
+        server-addr: 127.0.0.1:8848
+  config:
+    import: nacos:drone-payment-service-dev.yml
+  # RabbitMQ配置 - 如果不需要RabbitMQ功能，请注释掉以下配置
+  # rabbitmq:
+  #   host: localhost
+  #   port: 5672
+  #   username: guest
+  #   password: guest
+  #   virtual-host: /
+
+# 支付宝沙箱配置
+alipay:
+  app-id: 9021000159665064  
+  private-key: MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCNTK9dlDOisKo+gxhq0jg4fv0xJzUNekvheoddWW4o2eiu33MQ+yci4xl0Uf5aixelNoelkmJjNK+ygg3SW4kE2Ma5vLazBW6JidONU5TQza3Lb9lL5o0IQhIHH46ixmK/pw87nLpCQi6wfrsn/RIfH2ECh+0i2+8NBS+zzFpUoFaifzO8fZ+nehabG03nrItduU6YGwMUTUEKah3mm+WLnKmppnPysXAo9JvQ12Vc7u+uPmIkpIbLTsY90TlMxplu2Ghpo/hh02wCUh91X7pDgcGrEN1AkjeVynEWe7dS9bJqQQIYpZQ+p+T8biL+wm6kDBLaur3ECRMoBcKBm9UtAgMBAAECggEATXJXuFHvz19HoMXYD0yz9ftcqaFUydNbXfX71eWbpJZzm83r0sXmGJAjNodug5AzYKG3zb+jX77UAmKYUtFLE7YBjnJqLUtv38EEjDTgn2XsuVHP53Mxn/Ie0XqxgnR8UZGunrzztjdyQdjkmjFyyk43rNx11KJ5r0hFciYy6Ki8ZAyGotWTZUY1PLB91AwWbUhCCo8P4PfmANuOHNwJhWhZXubcPa3D0AmTXEsx4ndJ6/u+ruHlQWZDj3FTj427cXJ81/hJzj/6/QCjas4/MBECZBiUcfQM3y9GB/i2j+Sw7YU8AM6E7QVWHismUv5lnZI0aH87yoZpxXQtrcu9gQKBgQDMxKYf1EHcXqH4xu/UVZDnJb/nUUjcDf+JiQ1vZrf8Xn4V/klU59GoJB/6m1roi+OKKyQ+VnRSBqGPcBUlyTvMek0Gr4VTKrBfJ0UeQ0wyq+cf0DTFHZDY6zbIDwBW65MOW0ybmODGT5TR5LduS4qeUsRFPk3riI1a0yPmHykwjQKBgQCwpuMWAcnY4wUgHC4xkLnaGfOUHMISRXSOzI89MDvH7UHvKSuuleyT1MIE2VVcRWirLmkBwafFSEv/lJ8n5a69pyCHPwEQV0I6YagJeUZhCpe+Hm29ZSjRTjhfR6VZbff4C7CB2ezxtqSdt/Tu4cAk5eOF1vPXs0Z+0AEeK/mfIQKBgD5rq+CECdetmV6G9lEaDGQKI+fV5Yn/UmiQuOG+xFNQUstNivkw+b5x1LXGaf39ts1FvXSrUiY3E0Twe+Ha6Dm7BoQFOXVSzBUVmYJSLYY81OXjyFJWYvNdMIPn3sigY2G6/y1new248LrTJ/+dU5JT1LTu+z3TkJOhTY427Y15AoGAXhGQrcBoD0HdEdtP0f8iqPzW09F4myg3SG+v+0J7Ixy51rSS2VZm89YBN3nQVeF0OmvtaQ0J3SmBpukq06Egq0ebL8oiM+RzlQk55Umaa8SrR4eGoquCz+qaZEqPx46i1IjNBmjZH2JGSOKT4L2Ah2WQAk6T7RI/gPodDkcWl2ECgYAIIufvNcpnjsS4559CMsv8AItjyY8cAWvpiX0RHvjQeiyxeyIwd6Bqk0E0820eziamHiWolg0r8XoTXN0AqGN+sgKwPPf+fgopFGcaIIVN0M8wewNdeLr4yyxBGLB4p3yUjEx+5D2++zbfo9R/jk2XerQpagdWk5G68olLJUU/Xg==
+  public-key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmdvYiaEtAmaWHGzPnSI4KnKnM9uV5WYkjafhF3rkyrzYMQnyX2npu02jN2H92oYhywDGhAIW0BqYCu+3g5alYa56ujc3T5P59zuCvB6QRBhNLfuhODUrm8Vpd744DuBTtr+5T3/KYhiVfVzS3r2rD1/m4N+lSUb8njb5aFx/86rMw88hSIrqAz1lTQLd1D9hPpbDuwpcW7RBVskpzZWRa8B6t1LA35Eo1B7lOv5zEZHazUvVccegCTL+EjDK1Tc/s/l0YT3ZYzCloh+X2V+gnxk1DW0OdLCRF3DXKB1NRsGQFs46bAyeGCIhcPmY65jS6NC1PLmL4W/kuoM76hkH3QIDAQAB
+  gateway-url: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+  charset: UTF-8
+  sign-type: RSA2
+  format: json

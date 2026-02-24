@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>素材库测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .media-list {
+            margin-top: 30px;
+        }
+        .media-item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .media-item img {
+            max-width: 200px;
+            max-height: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>素材库上传测试</h1>
+        
+        <form id="uploadForm">
+            <div class="form-group">
+                <label for="file">选择文件:</label>
+                <input type="file" id="file" name="file" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="category">分类:</label>
+                <input type="text" id="category" name="category" value="test" placeholder="输入分类">
+            </div>
+            
+            <div class="form-group">
+                <label for="uploaderId">上传者ID:</label>
+                <input type="text" id="uploaderId" name="uploaderId" value="1" placeholder="输入上传者ID">
+            </div>
+            
+            <button type="submit">上传文件</button>
+        </form>
+        
+        <div id="result" class="result"></div>
+        
+        <div class="media-list">
+            <h2>已上传素材</h2>
+            <button id="refreshBtn">刷新列表</button>
+            <div id="mediaList"></div>
+        </div>
+    </div>
+
+    <script>
+        // 上传表单提交处理
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            const fileInput = document.getElementById('file');
+            const categoryInput = document.getElementById('category');
+            const uploaderIdInput = document.getElementById('uploaderId');
+            
+            formData.append('file', fileInput.files[0]);
+            formData.append('category', categoryInput.value);
+            formData.append('uploaderId', uploaderIdInput.value);
+            
+            fetch('/api/media/upload', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                showResult('文件上传成功！', 'success');
+                // 清空表单
+                fileInput.value = '';
+                loadMediaList();
+            })
+            .catch(error => {
+                showResult('上传失败: ' + error.message, 'error');
+            });
+        });
+        
+        // 显示结果消息
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.textContent = message;
+            resultDiv.className = 'result ' + type;
+            resultDiv.style.display = 'block';
+            
+            // 3秒后自动隐藏
+            setTimeout(() => {
+                resultDiv.style.display = 'none';
+            }, 3000);
+        }
+        
+        // 加载媒体列表
+        function loadMediaList() {
+            fetch('/api/media/')
+            .then(response => response.json())
+            .then(data => {
+                const mediaListDiv = document.getElementById('mediaList');
+                mediaListDiv.innerHTML = '';
+                
+                if (data.length === 0) {
+                    mediaListDiv.innerHTML = '<p>暂无素材</p>';
+                    return;
+                }
+                
+                data.forEach(media => {
+                    const mediaItem = document.createElement('div');
+                    mediaItem.className = 'media-item';
+                    
+                    let mediaContent = '';
+                    if (media.fileType === 1) {
+                        // 图片
+                        mediaContent = `<img src="${media.fileUrl}" alt="${media.fileName}" onerror="this.src='/placeholder.jpg'">`;
+                    } else if (media.fileType === 2) {
+                        // 视频
+                        mediaContent = `<p>视频文件: ${media.fileName}</p>`;
+                    } else {
+                        // 文档
+                        mediaContent = `<p>文档文件: ${media.fileName}</p>`;
+                    }
+                    
+                    mediaItem.innerHTML = `
+                        <h3>${media.fileName}</h3>
+                        <p>分类: ${media.category}</p>
+                        <p>类型: ${getFileTypeName(media.fileType)}</p>
+                        <p>大小: ${media.fileSize} KB</p>
+                        ${mediaContent}
+                    `;
+                    
+                    mediaListDiv.appendChild(mediaItem);
+                });
+            })
+            .catch(error => {
+                console.error('加载媒体列表失败:', error);
+            });
+        }
+        
+        // 获取文件类型名称
+        function getFileTypeName(fileType) {
+            switch(fileType) {
+                case 1: return '图片';
+                case 2: return '视频';
+                case 3: return '文档';
+                default: return '未知';
+            }
+        }
+        
+        // 刷新按钮事件
+        document.getElementById('refreshBtn').addEventListener('click', loadMediaList);
+        
+        // 页面加载完成后自动加载媒体列表
+        window.addEventListener('load', loadMediaList);
+    </script>
+</body>
+</html>

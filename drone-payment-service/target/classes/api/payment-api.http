@@ -1,0 +1,19 @@
+### 创建支付记录
+POST http://localhost:8903/payments?orderId=3&orderNo=ORD202312010003&userId=1&amount=12999.00&paymentType=1
+Accept: application/json
+
+### 更新支付状态
+PUT http://localhost:8903/payments/1/status?status=1&transactionId=202312010001
+Accept: application/json
+
+### 根据订单ID获取支付记录
+GET http://localhost:8903/payments/order/1
+Accept: application/json
+
+### 处理支付回调
+POST http://localhost:8903/payments/1/callback?status=1&transactionId=202312010001&callbackContent={"result":"success"}
+Accept: application/json
+
+### 根据支付ID获取支付记录详情
+GET http://localhost:8903/payments/1
+Accept: application/json

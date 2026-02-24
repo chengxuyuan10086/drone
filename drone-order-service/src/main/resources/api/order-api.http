@@ -1,0 +1,23 @@
+### 创建订单
+POST http://localhost:8901/orders?userId=1&cartIds=1,2&shippingAddress=北京市朝阳区&consignee=张三&phone=13800138000&note=请尽快发货
+Accept: application/json
+
+### 获取用户订单列表
+GET http://localhost:8901/orders/1?page=1&size=10
+Accept: application/json
+
+### 获取订单详情
+GET http://localhost:8901/orders/detail/1
+Accept: application/json
+
+### 取消订单
+PUT http://localhost:8901/orders/cancel/1?userId=1
+Accept: application/json
+
+### 删除订单
+DELETE http://localhost:8901/orders/1?userId=1
+Accept: application/json
+
+### 根据订单状态获取订单列表
+GET http://localhost:8901/orders/status/1?status=0&page=1&size=10
+Accept: application/json

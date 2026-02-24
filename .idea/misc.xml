@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-user-service/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-product-service/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-order-service/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-marketing-service/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-review-service/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-audit-service/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-cart-service/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-favorite-service/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-inventory-service/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-gateway-service/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-discovery-service/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-config-service/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-common/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-payment-service/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-media-library-service/pom.xml" />
+      </list>
+    </option>
+    <option name="ignoredFiles">
+      <set>
+        <option value="$PROJECT_DIR$/drone-config-service/pom.xml" />
+        <option value="$PROJECT_DIR$/drone-discovery-service/pom.xml" />
+      </set>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_17" default="true" project-jdk-name="17" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+</project>

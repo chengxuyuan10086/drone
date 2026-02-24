@@ -1,0 +1,10 @@
+E:\drone\drone\drone-favorite-service\src\main\java\com\yukong\dronefavoriteservice\DroneFavoriteServiceApplication.java
+E:\drone\drone\drone-favorite-service\src\main\java\com\yukong\dronefavoriteservice\client\ProductFeignClient.java
+E:\drone\drone\drone-favorite-service\src\main\java\com\yukong\dronefavoriteservice\service\FavoriteService.java
+E:\drone\drone\drone-favorite-service\src\main\java\com\yukong\dronefavoriteservice\config\SecurityConfig.java
+E:\drone\drone\drone-favorite-service\src\main\java\com\yukong\dronefavoriteservice\service\impl\FavoriteServiceImpl.java
+E:\drone\drone\drone-favorite-service\src\main\java\com\yukong\dronefavoriteservice\pojo\vo\FavoriteVO.java
+E:\drone\drone\drone-favorite-service\src\main\java\com\yukong\dronefavoriteservice\mapper\DroneFavoriteMapper.java
+E:\drone\drone\drone-favorite-service\src\main\java\com\yukong\dronefavoriteservice\controller\FavoriteController.java
+E:\drone\drone\drone-favorite-service\src\main\java\com\yukong\dronefavoriteservice\config\MybatisPlusConfig.java
+E:\drone\drone\drone-favorite-service\src\main\java\com\yukong\dronefavoriteservice\pojo\entity\DroneFavorite.java

@@ -1,0 +1,19 @@
+### 获取SKU库存
+GET http://localhost:8902/inventory/1
+Accept: application/json
+
+### 扣减库存
+POST http://localhost:8902/inventory/decrease?skuId=1&quantity=2&orderId=1&operator=admin&remark=订单扣减
+Accept: application/json
+
+### 增加库存
+POST http://localhost:8902/inventory/increase?skuId=1&quantity=5&orderId=1&operator=admin&remark=退货入库
+Accept: application/json
+
+### 设置库存预警阈值
+PUT http://localhost:8902/inventory/threshold/1?threshold=20
+Accept: application/json
+
+### 检查库存是否充足
+GET http://localhost:8902/inventory/check/1?quantity=10
+Accept: application/json

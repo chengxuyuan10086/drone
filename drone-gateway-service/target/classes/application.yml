@@ -1,0 +1,196 @@
+server:
+  port: 9999
+
+spring:
+  application:
+    name: drone-gateway-service
+  main:
+    web-application-type: reactive
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+    gateway:
+      httpclient:
+        connect-timeout: 3000
+        response-timeout: 10s
+        pool:
+          max-connections: 1000
+          acquire-timeout: 3000
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+        # 确保敏感头部被传递
+        - name: SecureHeaders
+          args:
+            xss-protection-header: nosniff
+            strict-transport-security: max-age=631138519
+            frame-options: SAMEORIGIN
+        # 熔断配置暂时移除，避免启动失败
+        # - name: CircuitBreaker
+        #   args:
+        #     name: gatewayCircuitBreaker
+        #     fallbackUri: forward:/fallback
+        # 请求超时配置暂时移除，避免启动失败
+        # - name: RequestTimeout
+        #   args:
+        #     timeout: 10000
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      globalcors:
+        # 关键：启用全局CORS，覆盖默认配置
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            # 允许localhost和局域网IP访问（适配前端开发环境）
+            allowedOriginPatterns: "http://localhost:*,http://192.168.*.*,http://10.*.*.*,http://172.*.*.*"
+            # 允许所有HTTP方法
+            allowedMethods: "*"
+            # 允许所有请求头
+            allowedHeaders: "*"
+            # 必须开启：支持JSESSIONID/Cookie传递
+            allowCredentials: true
+            # 预检请求缓存1小时，减少OPTIONS请求
+            maxAge: 3600
+      routes:
+        # 原有路由配置 - 支持直接访问
+        - id: drone-user-service-direct
+          uri: lb://drone-user-service
+          predicates:
+            - Path=/login,/users/**
+          filters:
+            - RewritePath=/(?<segment>.*), /$\{segment}
+        - id: drone-product-service-direct
+          uri: lb://drone-product-service
+          predicates:
+            - Path=/products/**
+          filters:
+            - RewritePath=/(?<segment>.*), /$\{segment}
+        - id: drone-order-service-direct
+          uri: lb://drone-order-service
+          predicates:
+            - Path=/orders/**
+          filters:
+            - RewritePath=/(?<segment>.*), /$\{segment}
+        - id: drone-cart-service-direct
+          uri: lb://drone-cart-service
+          predicates:
+            - Path=/carts/**
+          filters:
+            - RewritePath=/(?<segment>.*), /$\{segment}
+        - id: drone-inventory-service-direct
+          uri: lb://drone-inventory-service
+          predicates:
+            - Path=/inventory/**
+          filters:
+            - RewritePath=/(?<segment>.*), /$\{segment}
+        - id: drone-audit-service-direct
+          uri: lb://drone-audit-service
+          predicates:
+            - Path=/audits/**
+          filters:
+            - RewritePath=/(?<segment>.*), /$\{segment}
+        - id: drone-review-service-direct
+          uri: lb://drone-review-service
+          predicates:
+            - Path=/reviews/**
+          filters:
+            - RewritePath=/(?<segment>.*), /$\{segment}
+        - id: drone-favorite-service-direct
+          uri: lb://drone-favorite-service
+          predicates:
+            - Path=/favorites/**
+          filters:
+            - RewritePath=/(?<segment>.*), /$\{segment}
+        - id: drone-media-library-service-direct
+          uri: lb://drone-media-library-service
+          predicates:
+            - Path=/images/**
+          filters:
+            - RewritePath=/(?<segment>.*), /$\{segment}
+        - id: drone-media-library-service-videos-direct
+          uri: lb://drone-media-library-service
+          predicates:
+            - Path=/videos/**
+          filters:
+            - RewritePath=/(?<segment>.*), /$\{segment}
+        - id: drone-marketing-service-direct
+          uri: lb://drone-marketing-service
+          predicates:
+            - Path=/marketing/**
+          filters:
+            - RewritePath=/(?<segment>.*), /$\{segment}
+        
+        # 新增路由配置 - 支持/api前缀访问
+        - id: drone-user-service-api
+          uri: lb://drone-user-service
+          predicates:
+            - Path=/api/login,/api/users/**
+          filters:
+            - RewritePath=/api/(?<segment>.*), /$\{segment}
+        - id: drone-product-service-api
+          uri: lb://drone-product-service
+          predicates:
+            - Path=/api/products/**
+          filters:
+            - RewritePath=/api/(?<segment>.*), /$\{segment}
+        - id: drone-order-service-api
+          uri: lb://drone-order-service
+          predicates:
+            - Path=/api/orders/**
+          filters:
+            - RewritePath=/api/(?<segment>.*), /$\{segment}
+        - id: drone-cart-service-api
+          uri: lb://drone-cart-service
+          predicates:
+            - Path=/api/carts/**
+          filters:
+            - RewritePath=/api/(?<segment>.*), /$\{segment}
+        - id: drone-inventory-service-api
+          uri: lb://drone-inventory-service
+          predicates:
+            - Path=/api/inventory/**
+          filters:
+            - RewritePath=/api/(?<segment>.*), /$\{segment}
+        - id: drone-audit-service-api
+          uri: lb://drone-audit-service
+          predicates:
+            - Path=/api/audits/**
+          filters:
+            - RewritePath=/api/(?<segment>.*), /$\{segment}
+        - id: drone-review-service-api
+          uri: lb://drone-review-service
+          predicates:
+            - Path=/api/reviews/**
+          filters:
+            - RewritePath=/api/(?<segment>.*), /$\{segment}
+        - id: drone-favorite-service-api
+          uri: lb://drone-favorite-service
+          predicates:
+            - Path=/api/favorites/**
+          filters:
+            - RewritePath=/api/(?<segment>.*), /$\{segment}
+        - id: drone-media-library-service-api
+          uri: lb://drone-media-library-service
+          predicates:
+            - Path=/api/media-library/**
+          filters:
+            - RewritePath=/api/(?<segment>.*), /$\{segment}
+        - id: drone-marketing-service-api
+          uri: lb://drone-marketing-service
+          predicates:
+            - Path=/api/marketing/**
+          filters:
+            - RewritePath=/api/(?<segment>.*), /$\{segment}
+        - id: drone-payment-service-api
+          uri: lb://drone-payment-service
+          predicates:
+            - Path=/api/payments/**
+            - Method=GET,POST,PUT,DELETE
+          filters:
+            - RewritePath=/api/(?<segment>.*), /$\{segment}

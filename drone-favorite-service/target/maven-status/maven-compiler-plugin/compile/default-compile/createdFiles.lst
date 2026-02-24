@@ -1,0 +1,10 @@
+com\yukong\dronefavoriteservice\DroneFavoriteServiceApplication.class
+com\yukong\dronefavoriteservice\config\SecurityConfig.class
+com\yukong\dronefavoriteservice\service\FavoriteService.class
+com\yukong\dronefavoriteservice\controller\FavoriteController.class
+com\yukong\dronefavoriteservice\pojo\vo\FavoriteVO.class
+com\yukong\dronefavoriteservice\pojo\entity\DroneFavorite.class
+com\yukong\dronefavoriteservice\client\ProductFeignClient.class
+com\yukong\dronefavoriteservice\mapper\DroneFavoriteMapper.class
+com\yukong\dronefavoriteservice\config\MybatisPlusConfig.class
+com\yukong\dronefavoriteservice\service\impl\FavoriteServiceImpl.class

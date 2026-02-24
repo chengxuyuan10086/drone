@@ -1,0 +1,6 @@
+# Auto Configure
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.yukong.dronecommon.config.SentinelConfiguration,\
+com.yukong.dronecommon.config.CommonAutoConfig,\
+com.yukong.dronecommon.config.GlobalExceptionHandlerConfig,\
+com.yukong.dronecommon.config.CommonSecurityConfig
